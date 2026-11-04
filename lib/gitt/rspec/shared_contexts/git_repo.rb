@@ -8,7 +8,7 @@ RSpec.shared_context "with Git repository" do
   let(:git_repo_dir) { temp_dir.join "test" }
 
   around do |example|
-    git_repo_dir.make_dir.change_dir do |path|
+    git_repo_dir.mkpath.change_dir do |path|
       path.join("README.md").touch
 
       `git init`
