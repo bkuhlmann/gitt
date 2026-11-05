@@ -6,8 +6,6 @@ module Gitt
   module Commands
     # A Git log command wrapper.
     class Log
-      include Dry::Monads[:result]
-
       KEY_MAP = {
         author_email: "%ae",
         author_name: "%an",
@@ -28,6 +26,8 @@ module Gitt
         subject: "%s",
         trailers: "%(trailers)"
       }.freeze
+
+      include Dry::Monads[:result]
 
       def initialize shell: SHELL, key_map: KEY_MAP, parser: Parsers::Commit.new
         @shell = shell

@@ -8,8 +8,6 @@ module Gitt
   module Commands
     # A Git tag command wrapper.
     class Tag
-      include Dry::Monads[:result]
-
       KEY_MAP = {
         author_email: "%(*authoremail)",
         author_name: "%(*authorname)",
@@ -26,6 +24,8 @@ module Gitt
         trailers: "%(trailers)",
         version: "%(refname)"
       }.freeze
+
+      include Dry::Monads[:result]
 
       def initialize shell: SHELL, key_map: KEY_MAP, parser: Parsers::Tag.new
         @shell = shell
